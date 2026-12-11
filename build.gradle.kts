@@ -3,6 +3,7 @@ description = "pensjon-refusjonskrav"
 
 
 val tokensupportVersion = "7.0.1"
+val logbackAccessVersion = "2.0.16"
 
 plugins {
     kotlin("jvm") version "2.4.21"
@@ -33,6 +34,7 @@ dependencies {
     implementation("tools.jackson.module:jackson-module-kotlin")
     implementation("io.micrometer:micrometer-registry-prometheus")
     implementation("net.logstash.logback:logstash-logback-encoder:8.0")
+    implementation("ch.qos.logback.access:logback-access-tomcat:${logbackAccessVersion}")
     implementation("no.nav.security:token-client-spring:$tokensupportVersion")
     implementation("no.nav.security:token-validation-spring:$tokensupportVersion")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
