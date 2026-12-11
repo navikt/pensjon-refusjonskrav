@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="ACCESS_STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+            <evaluator class="ch.qos.logback.access.common.boolex.RequestURIEventEvaluator">
+                <regex>^/actuator/(health/(liveness|readiness)|prometheus)$</regex>
+            </evaluator>
+            <onMatch>DENY</onMatch>
+            <onMismatch>NEUTRAL</onMismatch>
+        </filter>
+        <encoder class="net.logstash.logback.encoder.AccessEventCompositeJsonEncoder">
+            <providers>
+                <timestamp/>
+                <method/>
+                <protocol/>
+                <remoteHost/>
+                <requestedUri>
+                    <fieldName>path</fieldName>
+                </requestedUri>
+                <statusCode/>
+                <contentLength/>
+                <elapsedTime/>
+                <pattern>
+                    <pattern>
+                        {
+                        "log_type": "access",
+                        "remote_ip": "%a",
+                        "local_ip": "%A",
+                        "local_port": "%localPort",
+                        "forwarded": "%i{Forwarded}",
+                        "x_forwarded_for": "%i{X-Forwarded-For}",
+                        "x_real_ip": "%i{X-Real-IP}",
+                        "x_forwarded_host": "%i{X-Forwarded-Host}",
+                        "x_forwarded_proto": "%i{X-Forwarded-Proto}",
+                        "x_forwarded_port": "%i{X-Forwarded-Port}"
+                        }
+                    </pattern>
+                </pattern>
+            </providers>
+            <decorator class="net.logstash.logback.mask.MaskingJsonGeneratorDecorator">
+                <valueMask>
+                    <value>\b\d{11}\b</value>
+                    <mask>*****</mask>
+                </valueMask>
+            </decorator>
+        </encoder>
+    </appender>
+
+    <appender-ref ref="ACCESS_STDOUT"/>
+</configuration>
